@@ -71,9 +71,20 @@
         
         #particles-js { position: fixed; width: 100%; height: 100%; top: 0; left: 0; z-index: -1; }
 
-        @keyframes currency-glow {
-          0%, 100% { text-shadow: 0 0 7px var(--accent-gold), 0 0 15px var(--accent-gold), 0 0 30px var(--accent-blue); }
-          50% { text-shadow: 0 0 15px var(--accent-gold), 0 0 30px var(--accent-gold), 0 0 60px var(--accent-blue); }
+        /* MODIFICATION: Distinct Animation for 'currency' */
+        @keyframes currency-pulse {
+          0%, 100% { text-shadow: 0 0 6px var(--accent-gold), 0 0 12px var(--accent-gold); opacity: 0.9; }
+          50% { text-shadow: 0 0 12px var(--accent-gold), 0 0 24px var(--accent-gold); opacity: 1; }
+        }
+
+        /* MODIFICATION: Distinct Animation for 'energy' */
+        @keyframes energy-flicker {
+          0%   { text-shadow: 0 0 5px var(--accent-blue), 0 0 10px var(--accent-blue); opacity: 1; }
+          20%  { text-shadow: 0 0 7px var(--accent-blue), 0 0 15px var(--accent-blue); opacity: 0.8; }
+          22%  { text-shadow: 0 0 5px var(--accent-blue), 0 0 10px var(--accent-blue); opacity: 1; }
+          60%  { text-shadow: 0 0 8px var(--accent-blue), 0 0 20px var(--accent-blue); opacity: 1; }
+          63%  { text-shadow: 0 0 5px var(--accent-blue); opacity: 0.7; }
+          100% { text-shadow: 0 0 5px var(--accent-blue), 0 0 10px var(--accent-blue); opacity: 1; }
         }
 
         .container { max-width: 1400px; margin: 0 auto; padding: 6rem 2rem 4rem; position: relative; z-index: 2; }
@@ -86,36 +97,21 @@
             margin-bottom: 1rem;
             letter-spacing: -0.02em;
         }
-        .dynamic-main, .dynamic-tld {
-            display: inline-block;
-            animation: currency-glow 5s ease-in-out infinite;
-        }
+        .dynamic-main, .dynamic-tld { display: inline-block; }
         .dynamic-main {
-            background: linear-gradient(135deg, #ffffff, #f0e68c); /* White to Khaki */
+            background: linear-gradient(135deg, #ffffff, #f0e68c);
             -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            animation: currency-pulse 6s ease-in-out infinite;
         }
         .dynamic-tld {
-            background: linear-gradient(135deg, var(--accent-gold), var(--accent-blue));
+            background: linear-gradient(135deg, var(--accent-blue), #90ee90);
             -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-            animation-direction: reverse;
+            animation: energy-flicker 3s linear infinite;
         }
         .tagline { font-size: clamp(1.1rem, 2.5vw, 1.5rem); color: var(--text-secondary); font-weight: 300; margin-top: 1rem; max-width: 800px; margin-left: auto; margin-right: auto; }
         
-        .quote-section {
-            max-width: 800px;
-            margin: 0 auto 6rem;
-            padding: 3rem 2rem;
-            text-align: center;
-            border-left: 4px solid var(--accent-gold);
-            background: rgba(10, 8, 0, 0.2);
-        }
-        .quote {
-            font-family: 'Space Mono', monospace;
-            font-size: clamp(1.2rem, 3vw, 1.6rem);
-            color: var(--text-primary);
-            margin-bottom: 0.75rem;
-            line-height: 1.7;
-        }
+        .quote-section { max-width: 800px; margin: 0 auto 6rem; padding: 3rem 2rem; text-align: center; border-left: 4px solid var(--accent-gold); background: rgba(10, 8, 0, 0.2); }
+        .quote { font-family: 'Space Mono', monospace; font-size: clamp(1.2rem, 3vw, 1.6rem); color: var(--text-primary); margin-bottom: 0.75rem; line-height: 1.7; }
         .quote span {
             background: linear-gradient(135deg, var(--accent-gold), var(--accent-blue));
             -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
@@ -141,12 +137,14 @@
         
         footer { text-align: center; padding: 2rem; color: #555; font-size: 0.8rem; border-top: 1px solid rgba(255, 255, 255, 0.05); }
         
+        /* MODIFICATION: Mobile Responsiveness Block */
         @media (max-width: 768px) {
             .container { padding: 4rem 1.5rem 3rem; }
             .grid { grid-template-columns: 1fr; }
             .cta { padding: 3rem 1.5rem; }
             .price { font-size: 2.8rem; }
             .btn { width: 100%; padding: 1.25rem 2rem; }
+            .quote-section { padding: 2rem 1.5rem; }
         }
     </style>
 </head>
@@ -171,42 +169,15 @@
         </section>
 
         <section class="grid">
-            <div class="card">
-                <h2 class="card-title">The Jouliard Standard</h2>
-                <p class="card-desc">The brand for a new global economic standard based on the Joule, the fundamental unit of energy. The ultimate replacement for the Gold Standard.</p>
-            </div>
-            <div class="card">
-                <h2 class="card-title">Energy-Backed Digital Currency</h2>
-                <p class="card-desc">A digital token or stablecoin verifiably backed by a reserve of produced energy (e.g., 1 token = 1 kWh). The ultimate form of sound money.</p>
-            </div>
-            <div class="card">
-                <h2 class="card-title">AI's Native Money</h2>
-                <p class="card-desc">The financial protocol for Artificial Intelligence. A currency for pricing and paying for computation, data, and machine-to-machine transactions.</p>
-            </div>
-            <div class="card">
-                <h2 class="card-title">Proof-of-Energy Consensus</h2>
-                <p class="card-desc">A next-generation blockchain consensus mechanism where value is created by proving real-world energy production, not just computational work.</p>
-            </div>
-            <div class="card">
-                <h2 class="card-title">Stellar-Scale Economics</h2>
-                <p class="card-desc">The economic framework for a Type II Civilization. A currency derived from the energy output of its star, enabling an economy of unimaginable scale.</p>
-            </div>
-            <div class="card">
-                <h2 class="card-title">DePIN Energy Markets</h2>
-                <p class="card-desc">The real-time marketplace for Decentralized Physical Infrastructure Networks, where solar panels, batteries, and vehicles trade energy credits.</p>
-            </div>
-             <div class="card">
-                <h2 class="card-title">Global Energy Arbitrage</h2>
-                <p class="card-desc">The ultimate commodity market. A financial system based on buying, selling, and arbitraging energy futures and derivatives across the globe.</p>
-            </div>
-             <div class="card">
-                <h2 class="card-title">The Currency of Computation</h2>
-                <p class="card-desc">The definitive brand for pricing GPU cycles. AI agents will trade in the currency of computation, which is directly measured in energy (Joules).</p>
-            </div>
-             <div class="card">
-                <h2 class="card-title">The Physics of Value</h2>
-                <p class="card-desc">The philosophical endpoint. A brand representing the first principles of economics, where value is no longer an abstraction, but a law of physics.</p>
-            </div>
+            <div class="card"><h2 class="card-title">The Jouliard Standard</h2><p class="card-desc">The brand for a new global economic standard based on the Joule, the fundamental unit of energy. The ultimate replacement for the Gold Standard.</p></div>
+            <div class="card"><h2 class="card-title">Energy-Backed Digital Currency</h2><p class="card-desc">A digital token or stablecoin verifiably backed by a reserve of produced energy (e.g., 1 token = 1 kWh). The ultimate form of sound money.</p></div>
+            <div class="card"><h2 class="card-title">AI's Native Money</h2><p class="card-desc">The financial protocol for Artificial Intelligence. A currency for pricing and paying for computation, data, and machine-to-machine transactions.</p></div>
+            <div class="card"><h2 class="card-title">Proof-of-Energy Consensus</h2><p class="card-desc">A next-generation blockchain consensus mechanism where value is created by proving real-world energy production, not just computational work.</p></div>
+            <div class="card"><h2 class="card-title">Stellar-Scale Economics</h2><p class="card-desc">The economic framework for a Type II Civilization. A currency derived from the energy output of its star, enabling an economy of unimaginable scale.</p></div>
+            <div class="card"><h2 class="card-title">DePIN Energy Markets</h2><p class="card-desc">The real-time marketplace for Decentralized Physical Infrastructure Networks, where solar panels, batteries, and vehicles trade energy credits.</p></div>
+            <div class="card"><h2 class="card-title">Global Energy Arbitrage</h2><p class="card-desc">The ultimate commodity market. A financial system based on buying, selling, and arbitraging energy futures and derivatives across the globe.</p></div>
+            <div class="card"><h2 class="card-title">The Currency of Computation</h2><p class="card-desc">The definitive brand for pricing GPU cycles. AI agents will trade in the currency of computation, which is directly measured in energy (Joules).</p></div>
+            <div class="card"><h2 class="card-title">The Physics of Value</h2><p class="card-desc">The philosophical endpoint. A brand representing the first principles of economics, where value is no longer an abstraction, but a law of physics.</p></div>
         </section>
 
         <section class="cta">
@@ -234,18 +205,21 @@
     <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
+            // MODIFICATION: Mobile check for performance optimization
             const isMobile = window.innerWidth < 768;
             
             particlesJS('particles-js', {
                 particles: {
-                    number: { value: isMobile ? 60 : 120, density: { enable: true, value_area: 800 } },
+                    // Automatically reduces particle count on mobile
+                    number: { value: isMobile ? 50 : 120, density: { enable: true, value_area: 800 } },
                     color: { value: ['#ffd700', '#ffffff', '#00bfff'] },
                     shape: { type: 'circle' },
                     opacity: { value: 0.6, random: true, anim: { enable: true, speed: 0.5, opacity_min: 0.1, sync: false } },
-                    size: { value: 2, random: true, anim: { enable: false } },
+                    size: { value: 2, random: true },
                     line_linked: { enable: false },
                     move: {
                         enable: true,
+                        // Reduces speed on mobile
                         speed: isMobile ? 1 : 1.5,
                         direction: 'none',
                         random: true,
@@ -257,6 +231,7 @@
                 },
                 interactivity: {
                     detect_on: 'canvas',
+                    // Disables heavy hover effects on mobile
                     events: { onhover: { enable: !isMobile, mode: 'repulse' }, onclick: { enable: false }, resize: true },
                     modes: { repulse: { distance: 100, duration: 0.4 } }
                 },
