@@ -3,269 +3,285 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>currency.energy | Energy is the True Currency</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- SEO: Title Tag -->
+    <title>currency.energy | The First-Principles Standard of Value</title>
+    
+    <!-- SEO: Meta Description -->
+    <meta name="description" content="currency.energy is the definitive brand for the thesis that energy is the true currency. The foundation for an energy-backed economy and the native money of AI.">
+    
+    <!-- SEO: Keywords -->
+    <meta name="keywords" content="currency, energy, energy currency, Elon Musk, AI, AGI, energy-backed currency, Jouliard Standard, first principles, sound money, digital currency">
+
+    <!-- Social Media/Open Graph Tags -->
+    <meta property="og:title" content="currency.energy | The First-Principles Standard of Value">
+    <meta property="og:description" content="Based on the thesis that 'Energy is the true currency', this is the brand for the future of money.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://currency.energy">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- SEO: JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "currency.energy | The First-Principles Standard of Value",
+      "description": "The landing page for the premium domain currency.energy, which represents the concept of energy as the ultimate currency.",
+      "url": "https://currency.energy",
+      "mainEntity": {
+        "@type": "Product",
+        "name": "The domain name currency.energy",
+        "description": "The definitive brand for an energy-backed currency, a new economic standard, or the financial infrastructure for the AI economy.",
+        "sku": "currency.energy",
+        "offers": {
+          "@type": "Offer",
+          "price": "4200.00",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://www.spaceship.com/s/buy/currency.energy/ky7ZjN3x4ije8EQ1"
+        }
+      }
+    }
+    </script>
+    
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        :root {
+            --bg-dark: #000000;
+            --bg-darker: #0c0c0c;
+            --text-primary: #f5f5f5;
+            --text-secondary: #bdbdbd;
+            --accent-gold: #ffd700; /* Pure Gold */
+            --accent-blue: #00bfff; /* Electric Energy Blue */
+            --border-color: rgba(255, 215, 0, 0.2);
+            --card-bg: rgba(255, 215, 0, 0.05);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         body {
-            background: linear-gradient(135deg, #0a0e17 0%, #1a2639 100%);
-            color: #e0f7ff;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
             overflow-x: hidden;
-            position: relative;
+            min-height: 100vh;
         }
-        body::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: 
-                radial-gradient(circle at 20% 30%, rgba(0, 100, 255, 0.15) 0%, transparent 40%),
-                radial-gradient(circle at 80% 70%, rgba(0, 220, 130, 0.1) 0%, transparent 40%);
-            z-index: -1;
-        }
-        .pulse-ring {
-            position: absolute;
-            border-radius: 50%;
-            border: 2px solid rgba(0, 200, 255, 0.6);
-            animation: pulse 4s infinite;
-            z-index: -1;
-        }
-        @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 0.7; } 50% { transform: scale(1.05); opacity: 0.3; } }
-        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-15px); } }
-        @keyframes shimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
+        
+        #particles-js { position: fixed; width: 100%; height: 100%; top: 0; left: 0; z-index: -1; }
 
-        header {
-            padding: 2.5rem 2rem;
-            text-align: center;
-            border-bottom: 1px solid rgba(64, 224, 208, 0.2);
-        }
-        .domain {
-            font-size: 4.5rem;
-            font-weight: 900;
-            margin-bottom: 0.5rem;
-            background: linear-gradient(90deg, #00d2ff, #00ffaa, #00d2ff);
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            animation: shimmer 3s linear infinite;
-            letter-spacing: -1px;
-        }
-        .tagline {
-            font-size: 1.4rem;
-            color: #88ddff;
-            font-weight: 300;
-            max-width: 800px;
-            margin: 0 auto;
+        @keyframes currency-glow {
+          0%, 100% { text-shadow: 0 0 7px var(--accent-gold), 0 0 15px var(--accent-gold), 0 0 30px var(--accent-blue); }
+          50% { text-shadow: 0 0 15px var(--accent-gold), 0 0 30px var(--accent-gold), 0 0 60px var(--accent-blue); }
         }
 
-        main {
-            flex: 1;
-            max-width: 1200px;
-            margin: 3rem auto;
-            padding: 0 2rem;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            align-items: start;
-        }
-        .concept-box, .cta-box {
-            background: rgba(16, 30, 48, 0.7);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(64, 224, 208, 0.15);
-            border-radius: 20px;
-            padding: 2.5rem;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-        .concept-box:hover, .cta-box:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5); }
-        .concept-box h2, .cta-box h2 {
-            font-size: 2rem;
-            margin-bottom: 1.5rem;
-            color: #40e0d0;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .concept-box h2 i { color: #00ffaa; }
-        .quote {
-            font-style: italic;
-            font-size: 1.2rem;
-            color: #aaddff;
-            border-left: 4px solid #00ffaa;
-            padding-left: 1.2rem;
-            margin: 1.5rem 0;
-        }
-        .attribution { text-align: right; color: #88ccdd; font-weight: bold; margin-bottom: 1.5rem; }
-        .applications h3, .features h3 { color: #00d2ff; margin: 1.8rem 0 1rem 0; font-size: 1.3rem; }
-        .apps-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-            gap: 1rem;
-        }
-        .app-item {
-            background: rgba(0, 50, 80, 0.3);
-            padding: 0.9rem;
-            border-radius: 10px;
-            text-align: center;
-            border: 1px solid rgba(0, 210, 255, 0.2);
-            transition: all 0.3s;
-        }
-        .app-item:hover { background: rgba(0, 100, 150, 0.4); border-color: #00d2ff; }
-
-        .price-section {
-            background: linear-gradient(90deg, rgba(0, 60, 100, 0.7), rgba(0, 150, 120, 0.7));
-            padding: 1.8rem;
-            border-radius: 15px;
-            margin: 2rem 0;
-            text-align: center;
-            animation: float 6s ease-in-out infinite;
-        }
-        .full-price { font-size: 3.2rem; font-weight: 800; color: #fff; }
-        .payment-plan { color: #ccfffc; margin-top: 0.5rem; font-size: 1.1rem; }
-        .highlight { color: #00ffaa; font-weight: bold; }
-        .contact-email {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 1.2rem;
-            border-radius: 10px;
-            margin: 1.5rem 0;
-            border-left: 4px solid #40e0d0;
-        }
-        .contact-email a {
-            color: #00ffaa;
-            font-weight: bold;
-            text-decoration: none;
-            font-size: 1.1rem;
-            word-break: break-all;
-        }
-        .contact-email a:hover { text-decoration: underline; color: #00d2ff; }
-        .cta-button {
-            display: block;
-            width: 100%;
-            padding: 1.3rem;
-            background: linear-gradient(90deg, #00a2ff, #00ffaa);
-            color: #0a0e17;
-            text-align: center;
-            text-decoration: none;
-            font-size: 1.4rem;
+        .container { max-width: 1400px; margin: 0 auto; padding: 6rem 2rem 4rem; position: relative; z-index: 2; }
+        header { text-align: center; margin-bottom: 5rem; }
+        .logo {
+            font-family: 'Space Mono', monospace;
             font-weight: 700;
-            border-radius: 12px;
-            margin-top: 1.5rem;
-            transition: all 0.3s;
-            border: none;
-            cursor: pointer;
-            letter-spacing: 0.5px;
+            font-size: clamp(3rem, 10vw, 7rem);
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
         }
-        .cta-button:hover {
-            background: linear-gradient(90deg, #00ffaa, #00a2ff);
-            box-shadow: 0 0 25px rgba(0, 255, 170, 0.6);
-            transform: scale(1.02);
+        .dynamic-main, .dynamic-tld {
+            display: inline-block;
+            animation: currency-glow 5s ease-in-out infinite;
         }
-        .trust-badges {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin-top: 2rem;
-            flex-wrap: wrap;
+        .dynamic-main {
+            background: linear-gradient(135deg, #ffffff, #f0e68c); /* White to Khaki */
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
         }
-        .badge { display: flex; align-items: center; gap: 8px; color: #88ddff; }
-
-        footer {
+        .dynamic-tld {
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-blue));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            animation-direction: reverse;
+        }
+        .tagline { font-size: clamp(1.1rem, 2.5vw, 1.5rem); color: var(--text-secondary); font-weight: 300; margin-top: 1rem; max-width: 800px; margin-left: auto; margin-right: auto; }
+        
+        .quote-section {
+            max-width: 800px;
+            margin: 0 auto 6rem;
+            padding: 3rem 2rem;
             text-align: center;
-            padding: 2rem;
-            color: #88aacc;
-            font-size: 0.9rem;
-            border-top: 1px solid rgba(64, 224, 208, 0.1);
-            margin-top: 2rem;
+            border-left: 4px solid var(--accent-gold);
+            background: rgba(10, 8, 0, 0.2);
         }
-        .footer-links a { color: #40e0d0; margin: 0 10px; text-decoration: none; }
-        .footer-links a:hover { text-decoration: underline; }
+        .quote {
+            font-family: 'Space Mono', monospace;
+            font-size: clamp(1.2rem, 3vw, 1.6rem);
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+            line-height: 1.7;
+        }
+        .quote span {
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-blue));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .attribution { display: block; margin-top: 1.5rem; font-family: 'Inter', sans-serif; font-size: 1rem; color: var(--text-secondary); }
 
-        @media (max-width: 900px) {
-            main { grid-template-columns: 1fr; gap: 2rem; }
-            .domain { font-size: 3.5rem; }
-        }
-        @media (max-width: 600px) {
-            .domain { font-size: 2.8rem; }
-            .tagline { font-size: 1.1rem; }
-            .concept-box, .cta-box { padding: 1.8rem; }
-            .full-price { font-size: 2.5rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem; margin-bottom: 6rem; }
+        .card { background: var(--card-bg); border: 1px solid var(--border-color); padding: 2.5rem; border-radius: 12px; transition: all 0.3s ease; }
+        .card:hover { transform: translateY(-8px); border-color: var(--accent-gold); box-shadow: 0 10px 40px rgba(255, 215, 0, 0.15); }
+        .card-title { font-family: 'Space Mono', monospace; font-size: 1.3rem; font-weight: 700; margin-bottom: 1rem; color: var(--accent-gold); }
+        .card-desc { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.7; }
+        
+        .cta { max-width: 700px; margin: 0 auto 5rem; text-align: center; padding: 4rem; background: linear-gradient(145deg, #050400, #100e00); border: 1px solid var(--border-color); border-radius: 16px; }
+        .cta-content { position: relative; z-index: 1; }
+        .price { font-family: 'Space Mono', monospace; font-size: 3.5rem; font-weight: 700; margin: 1.5rem 0 0.5rem; color: var(--text-primary); }
+        .price-sub { color: var(--text-secondary); font-size: 1rem; margin-bottom: 2.5rem; }
+        .btn-container { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+        .btn { display: inline-block; color: #000; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 1rem; padding: 1rem 2.5rem; text-decoration: none; border-radius: 8px; text-transform: uppercase; letter-spacing: 2px; transition: all 0.3s ease; border: none; cursor: pointer; }
+        .btn.primary { background: linear-gradient(135deg, var(--accent-gold), var(--accent-blue)); }
+        .btn.primary:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(255, 215, 0, 0.3); }
+        .btn.secondary { background: transparent; border: 2px solid var(--accent-gold); color: var(--accent-gold); }
+        .btn.secondary:hover { background: rgba(255, 215, 0, 0.1); transform: translateY(-2px); }
+        
+        footer { text-align: center; padding: 2rem; color: #555; font-size: 0.8rem; border-top: 1px solid rgba(255, 255, 255, 0.05); }
+        
+        @media (max-width: 768px) {
+            .container { padding: 4rem 1.5rem 3rem; }
+            .grid { grid-template-columns: 1fr; }
+            .cta { padding: 3rem 1.5rem; }
+            .price { font-size: 2.8rem; }
+            .btn { width: 100%; padding: 1.25rem 2rem; }
         }
     </style>
 </head>
 <body>
-    <div class="pulse-ring" style="width: 80vw; height: 80vw; top: -40vw; left: -20vw;"></div>
-    <div class="pulse-ring" style="width: 60vw; height: 60vw; bottom: -30vw; right: -15vw; animation-delay: -2s;"></div>
 
-    <header>
-        <h1 class="domain">currency.energy</h1>
-        <p class="tagline">The premium domain that embodies the future of value: where energy powers finance and sustainability meets innovation.</p>
-    </header>
+    <div id="particles-js"></div>
+    
+    <main class="container">
 
-    <main>
-        <section class="concept-box">
-            <h2><i class="fas fa-bolt"></i> The Core Concept</h2>
-            <p class="quote">"Energy is the true currency."</p>
-            <p class="attribution">— Elon Musk</p>
-            <p>This domain captures the fundamental shift in thinking: the most reliable store and measure of value in the digital-physical age is <strong>energy</strong>. It's the foundational concept for the next generation of economic systems.</p>
-
-            <h3>Ideal Applications</h3>
-            <div class="apps-grid">
-                <div class="app-item"><i class="fas fa-sun"></i> Renewable Energy Platforms</div>
-                <div class="app-item"><i class="fas fa-exchange-alt"></i> Crypto-Energy Fusion Projects</div>
-                <div class="app-item"><i class="fas fa-leaf"></i> Sustainable Finance & ESG</div>
-                <div class="app-item"><i class="fas fa-chart-line"></i> Energy Trading & Analytics</div>
-                <div class="app-item"><i class="fas fa-cube"></i> Blockchain Energy Protocols</div>
-                <div class="app-item"><i class="fas fa-globe"></i> Global Energy Think Tanks</div>
-            </div>
-
-            <h3>Key Features</h3>
-            <ul>
-                <li><strong>Premium & Memorable:</strong> Only 8 characters in the impactful .energy namespace.</li>
-                <li><strong>Clean History:</strong> No associations with adult content or gambling.</li>
-                <li><strong>Future-Proof:</strong> Positioned at the intersection of two defining trends of the 21st century.</li>
-                <li><strong>Brand Authority:</strong> Instantly communicates vision, power, and innovation.</li>
-            </ul>
+        <header>
+            <h1 class="logo">
+                <span class="dynamic-main">currency</span><span class="dynamic-tld">.energy</span>
+            </h1>
+            <p class="tagline">The First-Principles Standard of Value</p>
+        </header>
+        
+        <section class="quote-section">
+            <blockquote class="quote">
+                "<span>Energy</span> is the true <span>currency</span>."
+            </blockquote>
+            <cite class="attribution">— Elon Musk</cite>
         </section>
 
-        <section class="cta-box">
-            <h2><i class="fas fa-gem"></i> Own This Concept</h2>
-            <p>Secure the digital real estate for the most important idea in future economics. This domain is your brand's cornerstone.</p>
-
-            <div class="price-section">
-                <div class="full-price">$3,300</div>
-                <p class="payment-plan">Flexible acquisition: <span class="highlight">$1,100 per month for 3 months</span> (no down payment). Lease-to-own available.</p>
-                <p><em>Immediate use upon first payment. Full ownership upon completion.</em></p>
+        <section class="grid">
+            <div class="card">
+                <h2 class="card-title">The Jouliard Standard</h2>
+                <p class="card-desc">The brand for a new global economic standard based on the Joule, the fundamental unit of energy. The ultimate replacement for the Gold Standard.</p>
             </div>
-
-            <div class="contact-email">
-                <p><strong>Direct inquiries:</strong> Contact the domain owner directly for questions or private offers:</p>
-                <p><i class="fas fa-envelope"></i> Email: <a href="mailto:joshua369x@gmail.com">joshua369x@gmail.com</a></p>
+            <div class="card">
+                <h2 class="card-title">Energy-Backed Digital Currency</h2>
+                <p class="card-desc">A digital token or stablecoin verifiably backed by a reserve of produced energy (e.g., 1 token = 1 kWh). The ultimate form of sound money.</p>
             </div>
-
-            <p><strong>Transaction includes:</strong> Free transfer support, secure escrow, and dedicated customer service from Spaceship.com.</p>
-
-            <a href="https://www.spaceship.com/domains/currency.energy" class="cta-button" target="_blank">
-                <i class="fas fa-rocket"></i> SECURE THIS DOMAIN ON SPACESHIP
-            </a>
-
-            <div class="trust-badges">
-                <div class="badge"><i class="fas fa-shield-alt"></i> Secure Transaction</div>
-                <div class="badge"><i class="fas fa-handshake"></i> Free Transfer Support</div>
-                <div class="badge"><i class="fas fa-crown"></i> Premium Domain</div>
+            <div class="card">
+                <h2 class="card-title">AI's Native Money</h2>
+                <p class="card-desc">The financial protocol for Artificial Intelligence. A currency for pricing and paying for computation, data, and machine-to-machine transactions.</p>
+            </div>
+            <div class="card">
+                <h2 class="card-title">Proof-of-Energy Consensus</h2>
+                <p class="card-desc">A next-generation blockchain consensus mechanism where value is created by proving real-world energy production, not just computational work.</p>
+            </div>
+            <div class="card">
+                <h2 class="card-title">Stellar-Scale Economics</h2>
+                <p class="card-desc">The economic framework for a Type II Civilization. A currency derived from the energy output of its star, enabling an economy of unimaginable scale.</p>
+            </div>
+            <div class="card">
+                <h2 class="card-title">DePIN Energy Markets</h2>
+                <p class="card-desc">The real-time marketplace for Decentralized Physical Infrastructure Networks, where solar panels, batteries, and vehicles trade energy credits.</p>
+            </div>
+             <div class="card">
+                <h2 class="card-title">Global Energy Arbitrage</h2>
+                <p class="card-desc">The ultimate commodity market. A financial system based on buying, selling, and arbitraging energy futures and derivatives across the globe.</p>
+            </div>
+             <div class="card">
+                <h2 class="card-title">The Currency of Computation</h2>
+                <p class="card-desc">The definitive brand for pricing GPU cycles. AI agents will trade in the currency of computation, which is directly measured in energy (Joules).</p>
+            </div>
+             <div class="card">
+                <h2 class="card-title">The Physics of Value</h2>
+                <p class="card-desc">The philosophical endpoint. A brand representing the first principles of economics, where value is no longer an abstraction, but a law of physics.</p>
             </div>
         </section>
+
+        <section class="cta">
+            <div class="cta-content">
+                <div style="font-size: 0.8rem; color: var(--accent-gold); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1rem;">First-Principles Domain Asset</div>
+                <div class="price">$4,200 USD</div>
+                <div class="price-sub">7-Month Financing Available</div>
+                <div class="btn-container">
+                    <a href="https://www.spaceship.com/s/buy/currency.energy/ky7ZjN3x4ije8EQ1" target="_blank" rel="noopener noreferrer" class="btn primary">
+                        Acquire Now
+                    </a>
+                    <button class="btn secondary" onclick="copyEmail()">
+                        Contact
+                    </button>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <footer>
-        <p>© 2026 currency.energy | This domain is listed for sale via Spaceship.com. The quote is used for inspirational purposes.</p>
-        <p class="footer-links">
-            <a href="#privacy">Privacy</a> |
-            <a href="#terms">Terms</a> |
-            <a href="mailto:joshua369x@gmail.com">Contact Domain Owner</a>
-        </p>
+        <p>© 2026 currency.energy - Where Value is Measured in Joules.</p>
     </footer>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const isMobile = window.innerWidth < 768;
+            
+            particlesJS('particles-js', {
+                particles: {
+                    number: { value: isMobile ? 60 : 120, density: { enable: true, value_area: 800 } },
+                    color: { value: ['#ffd700', '#ffffff', '#00bfff'] },
+                    shape: { type: 'circle' },
+                    opacity: { value: 0.6, random: true, anim: { enable: true, speed: 0.5, opacity_min: 0.1, sync: false } },
+                    size: { value: 2, random: true, anim: { enable: false } },
+                    line_linked: { enable: false },
+                    move: {
+                        enable: true,
+                        speed: isMobile ? 1 : 1.5,
+                        direction: 'none',
+                        random: true,
+                        straight: false,
+                        out_mode: 'out',
+                        bounce: false,
+                        attract: { enable: true, rotateX: 600, rotateY: 1200 }
+                    }
+                },
+                interactivity: {
+                    detect_on: 'canvas',
+                    events: { onhover: { enable: !isMobile, mode: 'repulse' }, onclick: { enable: false }, resize: true },
+                    modes: { repulse: { distance: 100, duration: 0.4 } }
+                },
+                retina_detect: true
+            });
+        });
+
+        function copyEmail() {
+            navigator.clipboard.writeText('joshua369x@gmail.com').then(function() {
+                const contactBtn = document.querySelector('.btn.secondary');
+                const originalText = contactBtn.textContent;
+                contactBtn.textContent = 'Email Copied!';
+                contactBtn.style.color = 'var(--accent-blue)';
+                contactBtn.style.borderColor = 'var(--accent-blue)';
+                
+                setTimeout(function() {
+                    contactBtn.textContent = originalText;
+                    contactBtn.style.color = '';
+                    contactBtn.style.borderColor = '';
+                }, 2500);
+            }, function(err) {
+                console.error('Could not copy text: ', err);
+            });
+        }
+    </script>
+
 </body>
 </html>
